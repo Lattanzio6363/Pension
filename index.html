@@ -96,15 +96,6 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-3">
-                <button onclick="downloadInfographic()" class="bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/40 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow transition flex items-center gap-2 group">
-                    <svg class="w-4 h-4 text-emerald-200 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                    </svg>
-                    <span>Download App</span>
-                </button>
-            </div>
-
         </div>
     </header>
 
@@ -678,9 +669,9 @@
                                     </label>
                                     <span class="text-sm font-black text-blue-800 font-mono" id="retired-income-text">$120,000.00</span>
                                 </div>
-                                <input type="range" id="retired-income-slider" min="15000" max="350000" step="1000" value="120000" dir="rtl" oninput="onRetiredIncomeChange(this.value)" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600 mb-2">
+                                <input type="range" id="retired-income-slider" min="15000" max="200000" step="1000" value="120000" dir="rtl" oninput="onRetiredIncomeChange(this.value)" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600 mb-2">
                                 <div class="flex justify-between text-[9px] text-blue-600 font-bold uppercase">
-                                    <span>Max: $350k</span>
+                                    <span>Max: $200k</span>
                                     <span>Min: $15k</span>
                                 </div>
                             </div>
@@ -788,7 +779,7 @@
                             <span>💵</span> Non-Refundable Tax Credit
                         </span>
                         <p class="text-[11px] leading-relaxed text-slate-600">
-                            Calculated at the 15% lowest federal tax bracket rate, your calculated BPA yields a maximum non-refundable federal tax credit reduction of <strong id="active-bpa-credit" class="text-indigo-800 font-mono">$2,467.80</strong>.
+                            Calculated at the 14% lowest federal tax bracket rate, your calculated BPA yields a maximum non-refundable federal tax credit reduction of <strong id="active-bpa-credit" class="text-indigo-800 font-mono">$2,303.28</strong>.
                         </p>
                     </div>
                     <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4 space-y-1.5">
@@ -842,16 +833,6 @@
         </div>
     </footer>
 
-    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 bg-slate-900 border border-emerald-800 text-white px-5 py-4 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm translate-y-10 opacity-0 pointer-events-none transition-all duration-300">
-        <div class="w-8 h-8 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
-            ✓
-        </div>
-        <div>
-            <p class="font-bold text-xs text-slate-100">Action Complete</p>
-            <p id="toast-text" class="text-[10px] text-slate-400 mt-0.5 leading-tight">Data synchronized successfully!</p>
-        </div>
-    </div>
-
     <script>
         let active_income = 221000;
         let active_uniondues = 2400;
@@ -864,7 +845,7 @@
 
         const CONSTANTS_INFO = {
             federalBrackets: [
-                { limit: 58523, rate: 0.15, label: 'First Bracket' },
+                { limit: 58523, rate: 0.14, label: 'First Bracket' },
                 { limit: 117045, rate: 0.205, label: 'Second Bracket' },
                 { limit: 181440, rate: 0.26, label: 'Third Bracket' },
                 { limit: 258482, rate: 0.29, label: 'Fourth Bracket' },
@@ -876,7 +857,7 @@
             fedClawbackEnd: 258482,
 
             bcBrackets: [
-                { limit: 50363, rate: 0.0506, label: 'First Bracket' },
+                { limit: 50363, rate: 0.056, label: 'First Bracket' },
                 { limit: 100728, rate: 0.077, label: 'Second Bracket' },
                 { limit: 115648, rate: 0.105, label: 'Third Bracket' },
                 { limit: 140430, rate: 0.1229, label: 'Fourth Bracket' },
@@ -956,20 +937,6 @@
         const formatCurrency = (val) => new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' }).format(val);
         const formatNumber = (val) => new Intl.NumberFormat('en-CA', { maximumFractionDigits: 0 }).format(val);
         const formatPercent = (val) => (val * 100).toFixed(2) + '%';
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast-notification');
-            const text = document.getElementById('toast-text');
-            text.innerText = msg;
-            toast.classList.remove('translate-y-10', 'opacity-0', 'pointer-events-none');
-            setTimeout(() => {
-                toast.classList.add('translate-y-10', 'opacity-0', 'pointer-events-none');
-            }, 3000);
-        }
-
-        function downloadInfographic() {
-            showToast("Packaging stand-alone BCPFFA HTML application (Saverio Pension Data 2026)...");
-        }
 
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => {
@@ -1121,10 +1088,10 @@
                 fedBPA = CONSTANTS_INFO.fedBPA_max - reduction;
             }
             
-            let fedCredits = (fedBPA + totalCpp + ei) * 0.15;
+            let fedCredits = (fedBPA + totalCpp + ei) * 0.14;
             let finalFedTax = Math.max(0, fedTaxNet - fedCredits);
 
-            let bcCredits = (CONSTANTS_INFO.bcBPA + totalCpp + ei) * 0.0506;
+            let bcCredits = (CONSTANTS_INFO.bcBPA + totalCpp + ei) * 0.056;
             let finalBcTax = Math.max(0, bcTaxNet - bcCredits);
 
             let net = gross - totalCpp - ei - finalFedTax - finalBcTax - active_uniondues - active_rpp;
@@ -1156,7 +1123,7 @@
             document.getElementById('active-pct-ei').innerText = formatPercent(ei / gross);
 
             document.getElementById('active-bpa-val').innerText = formatCurrency(fedBPA);
-            document.getElementById('active-bpa-credit').innerText = formatCurrency(fedBPA * 0.15);
+            document.getElementById('active-bpa-credit').innerText = formatCurrency(fedBPA * 0.14);
 
             document.getElementById('active-bar-takehome').style.width = formatPercent(net / gross);
             document.getElementById('active-bar-uniondues').style.width = formatPercent(active_uniondues / gross);
@@ -1206,8 +1173,8 @@
             let fedPensionCreditVal = Math.min(gross, CONSTANTS_INFO.fedPensionCredit);
             let bcPensionCreditVal = Math.min(gross, CONSTANTS_INFO.bcPensionCredit);
 
-            let fedCredits = (fedBPA + fedPensionCreditVal) * 0.15;
-            let bcCredits = (CONSTANTS_INFO.bcBPA + bcPensionCreditVal) * 0.0506;
+            let fedCredits = (fedBPA + fedPensionCreditVal) * 0.14;
+            let bcCredits = (CONSTANTS_INFO.bcBPA + bcPensionCreditVal) * 0.056;
 
             let finalFedTax = Math.max(0, fedTaxGross - fedCredits);
             let finalBcTax = Math.max(0, bcTaxGross - bcCredits);
