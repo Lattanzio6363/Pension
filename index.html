@@ -73,6 +73,7 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-emerald-100 selection:text-emerald-900">
 
+    <!-- Header Section -->
     <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-900 border-b border-emerald-800/40 shadow-lg text-white relative overflow-hidden">
         <div class="absolute -top-24 -right-24 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
         <div class="max-w-7xl mx-auto px-4 md:px-6 py-4 relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -99,6 +100,7 @@
         </div>
     </header>
 
+    <!-- Navigation Tabs -->
     <section class="max-w-7xl mx-auto px-4 md:px-6 mt-6 relative z-20 w-full font-sans">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             
@@ -152,12 +154,13 @@
         </div>
     </section>
 
+    <!-- Main Content Container -->
     <main class="max-w-7xl mx-auto px-4 md:px-6 py-8 flex-grow w-full font-sans">
         
         <div class="bg-white border border-slate-200/80 rounded-2xl p-5 mb-8 shadow-sm flex items-start justify-between gap-4">
             <div>
                 <h2 id="current-section-title" class="text-lg font-black tracking-tight text-slate-900 transition-all duration-300 flex items-center gap-2">
-                    📈 Active vs. Retired Member Real-Time Tax & Income Visualizer
+                    📈 Active vs. Retired Member Real-Time Tax &amp; Income Visualizer
                 </h2>
                 <p id="current-section-desc" class="text-xs text-slate-600 mt-1 transition-all duration-300 leading-relaxed">
                     Compare active employment tax deductions, union dues (T4 Box 44 / CRA Line 21200), RPP (T4 Box 20 / CRA Line 20700), and Group/Employer RRSP (T4 Box 40/Receipts) tax shields directly alongside passive retirement income rules.
@@ -443,6 +446,15 @@
                                 </div>
                             </div>
                             <span class="text-[9px] bg-emerald-100 text-emerald-800 border border-emerald-300 font-black px-3 py-1 rounded-full uppercase tracking-wider">Active Status</span>
+                        </div>
+
+                        <!-- Reminder Note for Union Dues, Employer Pension, and Employee Pension -->
+                        <div class="bg-amber-100 border-2 border-amber-500 text-amber-950 rounded-xl p-4 mb-5 text-xs leading-relaxed flex items-start gap-3 shadow-md ring-2 ring-amber-400/30">
+                            <span class="text-lg shrink-0 mt-0.5">⚠️</span>
+                            <p class="font-bold">
+                                <span class="uppercase tracking-wider text-amber-900 font-black block mb-0.5">Action Required — Input Your Values:</span>
+                                Please input your values for <span class="underline decoration-amber-600 decoration-2 font-black text-amber-900">union dues</span>, <span class="underline decoration-amber-600 decoration-2 font-black text-amber-900">employer pension</span> (Pension Adjustment / PA), and <span class="underline decoration-amber-600 decoration-2 font-black text-amber-900">employee pension</span> (RPP) below to model your pre-tax deductions and tax shield accurately.
+                            </p>
                         </div>
 
                         <div class="space-y-5 bg-slate-50/80 border border-slate-200/80 rounded-xl p-4 mb-6">
@@ -797,6 +809,7 @@
 
     </main>
 
+    <!-- Footer Section -->
     <footer class="bg-slate-900 border-t border-slate-800 text-slate-400 py-12 px-4 md:px-6 relative z-10 text-xs font-sans mt-auto">
         <div class="max-w-7xl mx-auto space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800/80">
@@ -834,6 +847,7 @@
     </footer>
 
     <script>
+        // State variables for Active & Retired Member visualizers
         let active_income = 221000;
         let active_uniondues = 2400;
         let active_rpp = 0;
@@ -843,6 +857,7 @@
         let retired_income = 120000;
         let retired_tab = 'federal';
 
+        // 2026 Tax & Pension Constants
         const CONSTANTS_INFO = {
             federalBrackets: [
                 { limit: 58523, rate: 0.14, label: 'First Bracket' },
@@ -882,6 +897,7 @@
             maxEi: 1123.07
         };
 
+        // Retirement Stack Layer Details
         const LAYER_DATA = {
             'cpp-reduced': {
                 tag: 'Public Benefit',
@@ -934,10 +950,12 @@
             }
         };
 
+        // Formatting Utilities
         const formatCurrency = (val) => new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' }).format(val);
         const formatNumber = (val) => new Intl.NumberFormat('en-CA', { maximumFractionDigits: 0 }).format(val);
         const formatPercent = (val) => (val * 100).toFixed(2) + '%';
 
+        // Navigation Tab Switcher
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => {
                 el.classList.add('hidden');
@@ -988,6 +1006,7 @@
             }
         }
 
+        // Stack Map Layer Inspector
         function inspectLayer(layerId) {
             const data = LAYER_DATA[layerId];
             if(!data) return;
@@ -1008,6 +1027,7 @@
             }, 300);
         }
 
+        // Progressive Tax Calculator
         function calculateTax(income, brackets) {
             let tax = 0;
             let prevLimit = 0;
@@ -1023,6 +1043,7 @@
             return tax;
         }
 
+        // Render Bracket Breakdown List
         function renderBrackets(containerId, taxable, brackets) {
             let html = '';
             let prevLimit = 0;
@@ -1052,12 +1073,14 @@
             document.getElementById(containerId).innerHTML = html;
         }
 
+        // Active Member Event Listeners
         function onActiveIncomeChange(val) { active_income = parseFloat(val); updateActiveCalculations(); }
         function onActiveUnionDuesChange(val) { active_uniondues = parseFloat(val); updateActiveCalculations(); }
         function onActiveRPPChange(val) { active_rpp = parseFloat(val); updateActiveCalculations(); }
         function onActiveRRSPChange(val) { active_rrsp = parseFloat(val); updateActiveCalculations(); }
         function setActiveTab(tab) { active_tab = tab; updateActiveCalculations(); }
 
+        // Update Active Member UI & Calculations
         function updateActiveCalculations() {
             let gross = active_income;
             
@@ -1145,6 +1168,7 @@
             }
         }
 
+        // Retired Member Event Listeners
         function onRetiredIncomeChange(val) {
             retired_income = parseFloat(val);
             updateRetiredCalculations();
@@ -1155,6 +1179,7 @@
             updateRetiredCalculations();
         }
 
+        // Update Retired Member UI & Calculations
         function updateRetiredCalculations() {
             let gross = retired_income;
             document.getElementById('retired-income-text').innerText = formatCurrency(gross);
@@ -1210,6 +1235,7 @@
             }
         }
 
+        // Initialize Calculations on Load
         window.onload = function() {
             updateActiveCalculations();
             updateRetiredCalculations();
